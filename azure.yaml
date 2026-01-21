@@ -1,0 +1,24 @@
+# Azure Developer CLI (azd) configuration file
+# https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema
+
+name: zava-storefront
+
+metadata:
+  template: azd-init
+
+# Infrastructure configuration
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+# Service definitions
+services:
+  # Web application service
+  web:
+    project: ./src
+    host: appservice
+    language: dotnet
+    docker:
+      path: ./Dockerfile
+      context: .
